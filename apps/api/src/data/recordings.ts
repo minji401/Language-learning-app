@@ -5,7 +5,10 @@ import { toRecording, toSentence } from "./mappers";
 import type { RecordingRow, SentenceRow } from "./rows";
 
 const recordingColumns =
-  "id, user_id, title, source, audio_path, status, transcript, speaker_transcript, error_message, created_at";
+  "id, user_id, title, source, audio_path, status, transcript, speaker_transcript, duration_ms, reanalysis_count, error_message, created_at";
+
+const sentenceColumns =
+  "id, recording_id, user_id, speaker, speaker_role, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at";
 
 function assertNoError(error: { message: string; code?: string } | null, notFoundMessage?: string) {
   if (!error) return;
@@ -46,6 +49,7 @@ export async function createRecording(userId: string, input: CreateRecordingInpu
       title: input.title ?? null,
       source: input.source,
       audio_path: input.audioPath,
+      duration_ms: input.durationMs ?? null,
       status: "uploaded",
     })
     .select(recordingColumns)
@@ -79,12 +83,23 @@ export async function updateRecordingStatus(
   assertNoError(error);
 }
 
+export async function claimAutomaticReanalysis(userId: string, recordingId: string) {
+  const { data, error } = await getSupabaseAdmin()
+    .from("recordings")
+    .update({ reanalysis_count: 1 })
+    .eq("user_id", userId)
+    .eq("id", recordingId)
+    .eq("reanalysis_count", 0)
+    .select("id");
+
+  assertNoError(error);
+  return Array.isArray(data) && data.length > 0;
+}
+
 export async function listSentencesForRecording(userId: string, recordingId: string) {
   const { data, error } = await getSupabaseAdmin()
     .from("sentences")
-    .select(
-      "id, recording_id, user_id, speaker, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at",
-    )
+    .select(sentenceColumns)
     .eq("user_id", userId)
     .eq("recording_id", recordingId)
     .order("position", { ascending: true });
@@ -112,6 +127,7 @@ export async function replaceSentences(userId: string, recordingId: string, sent
         recording_id: recordingId,
         user_id: userId,
         speaker: sentence.speaker,
+        speaker_role: sentence.speakerRole,
         original_text: sentence.originalText,
         local_expression: sentence.localExpression,
         korean_meaning: sentence.koreanMeaning,

@@ -19,6 +19,8 @@ export function toRecording(row: RecordingRow): Recording {
     status: row.status,
     transcript: row.transcript,
     speakerTranscript: row.speaker_transcript,
+    durationMs: row.duration_ms,
+    reanalysisCount: row.reanalysis_count ?? 0,
     errorMessage: row.error_message,
     createdAt: row.created_at,
   };
@@ -29,7 +31,8 @@ export function toSentence(row: SentenceRow): LearningSentence {
     id: row.id,
     recordingId: row.recording_id,
     userId: row.user_id,
-    speaker: row.speaker === "A" || row.speaker === "B" ? row.speaker : null,
+    speaker: typeof row.speaker === "string" && /^[A-Z]$/.test(row.speaker) ? row.speaker : null,
+    speakerRole: row.speaker_role === "self" || row.speaker_role === "other" ? row.speaker_role : null,
     originalText: row.original_text,
     localExpression: row.local_expression,
     koreanMeaning: row.korean_meaning,

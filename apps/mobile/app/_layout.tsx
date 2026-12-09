@@ -49,8 +49,10 @@ function RootLayoutNav() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="capture" options={{ title: 'Capture' }} />
+        <Stack.Screen name="analysis-result" options={{ title: 'Speech Analysis' }} />
         <Stack.Screen name="recording/[id]" options={{ title: 'Analysis' }} />
         <Stack.Screen name="sentence/[id]" options={{ title: 'Sentence' }} />
+        <Stack.Screen name="practice" options={{ title: "지금 말해보기" }} />
       </Stack>
     </ThemeProvider>
   );

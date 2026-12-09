@@ -11,9 +11,8 @@ import {
   sentencesUseLocalVoice,
   setLearningSentenceSaved,
 } from "@/lib/recordings";
+import { speakerLabel } from "@/lib/speakerLabel";
 import type { LearningSentence, Recording } from "@/lib/types";
-
-const rewrittenRecordings = new Set<string>();
 
 function routeParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -46,12 +45,11 @@ export default function AnalysisScreen() {
     getRecordingDetail(recordingId)
       .then(async (detail) => {
         if (!active) return;
-        const canRewrite =
-          (detail.recording.status === "ready" || detail.recording.status === "failed") &&
-          Boolean(detail.recording.transcript) &&
-          !rewrittenRecordings.has(recordingId);
+        const storedText = detail.recording.speakerTranscript || detail.recording.transcript;
         const needsRewrite =
-          canRewrite &&
+          (detail.recording.status === "ready" || detail.recording.status === "failed") &&
+          Boolean(storedText) &&
+          detail.recording.reanalysisCount < 1 &&
           (detail.recording.status === "failed" ||
             (detail.sentences.length > 0 &&
               (!sentencesIncludeEnglish(detail.sentences) || !sentencesUseLocalVoice(detail.sentences))));
@@ -61,7 +59,6 @@ export default function AnalysisScreen() {
           return;
         }
 
-        rewrittenRecordings.add(recordingId);
         try {
           const rewritten = await reanalyzeRecording(recordingId);
           if (!active) return;
@@ -146,8 +143,8 @@ export default function AnalysisScreen() {
               onPress={() => router.push(`/sentence/${sentence.id}` as Href)}>
               <Text style={styles.index}>{index + 1}</Text>
               <View style={styles.rowBody}>
-                {sentence.speaker ? (
-                  <Text style={styles.speaker}>{sentence.speaker === "B" ? "Speaker B" : "Speaker A"}</Text>
+                {sentence.speaker || sentence.speakerRole ? (
+                  <Text style={styles.speaker}>{speakerLabel(sentence)}</Text>
                 ) : null}
                 <Text style={styles.original}>{sentence.localExpression || sentence.originalText}</Text>
                 <Text style={styles.local}>{sentence.koreanMeaning}</Text>

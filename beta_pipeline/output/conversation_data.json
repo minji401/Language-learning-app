@@ -1,0 +1,493 @@
+{
+  "summary": {
+    "speech_count": 7,
+    "filler_count": 0,
+    "inline_filler_hit_count": 1,
+    "disfluency_event_count": 2,
+    "hesitation_count": 4,
+    "short_pause_count": 8,
+    "total_silence_ms": 4192,
+    "total_events": 19,
+    "speakers_detected": [
+      "SPEAKER_A",
+      "SPEAKER_B"
+    ]
+  },
+  "preserved_transcript": "[SPEAKER_A] 지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하네요. [머뭇거림 544ms] 제작진의 속마음. [짧은쉼 352ms] [머뭇거림 608ms] 이게 이야기가 왜 이렇게 길어? [짧은쉼 256ms] 지루해. 다음 이야기로. 이런 것들이 막 계속 나오는 거죠. [머뭇거림 640ms] [머뭇거림 768ms]\n[SPEAKER_B] 야, 이거 이제 나중에는 진짜 속마음도... [짧은쉼 288ms]\n[SPEAKER_A] 그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+  "utterance_flows": [
+    {
+      "utterance_id": "utt_01",
+      "speaker": "SPEAKER_A",
+      "start_ms": 0,
+      "end_ms": 5024,
+      "preserved_text": "지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하네요. [머뭇거림 544ms]",
+      "raw_text": "지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하네요.",
+      "fillers": [],
+      "hesitations_ms": [
+        544
+      ],
+      "disfluencies": [
+        "hesitation"
+      ]
+    },
+    {
+      "utterance_id": "utt_02",
+      "speaker": "SPEAKER_A",
+      "start_ms": 4800,
+      "end_ms": 7328,
+      "preserved_text": "제작진의 속마음. [머뭇거림 608ms]",
+      "raw_text": "제작진의 속마음.",
+      "fillers": [],
+      "hesitations_ms": [
+        608
+      ],
+      "disfluencies": [
+        "hesitation"
+      ]
+    },
+    {
+      "utterance_id": "utt_03",
+      "speaker": "SPEAKER_A",
+      "start_ms": 7000,
+      "end_ms": 9300,
+      "preserved_text": "이게 이야기가 왜 이렇게 길어?",
+      "raw_text": "이게 이야기가 왜 이렇게 길어?",
+      "fillers": [],
+      "hesitations_ms": [],
+      "disfluencies": []
+    },
+    {
+      "utterance_id": "utt_04",
+      "speaker": "SPEAKER_A",
+      "start_ms": 9300,
+      "end_ms": 11300,
+      "preserved_text": "지루해. 다음 이야기로.",
+      "raw_text": "지루해. 다음 이야기로.",
+      "fillers": [],
+      "hesitations_ms": [],
+      "disfluencies": []
+    },
+    {
+      "utterance_id": "utt_05",
+      "speaker": "SPEAKER_A",
+      "start_ms": 11300,
+      "end_ms": 14624,
+      "preserved_text": "이런 것들이 막 계속 나오는 거죠. [머뭇거림 640ms] [머뭇거림 768ms]",
+      "raw_text": "이런 것들이 막 계속 나오는 거죠.",
+      "fillers": [],
+      "hesitations_ms": [
+        640,
+        768
+      ],
+      "disfluencies": [
+        "hesitation"
+      ]
+    },
+    {
+      "utterance_id": "utt_06",
+      "speaker": "SPEAKER_B",
+      "start_ms": 14300,
+      "end_ms": 18299,
+      "preserved_text": "야, 이거 이제 나중에는 진짜 속마음도...",
+      "raw_text": "야, 이거 이제 나중에는 진짜 속마음도...",
+      "fillers": [],
+      "hesitations_ms": [],
+      "disfluencies": [
+        "cutoff"
+      ]
+    },
+    {
+      "utterance_id": "utt_07",
+      "speaker": "SPEAKER_A",
+      "start_ms": 18299,
+      "end_ms": 22799,
+      "preserved_text": "그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+      "raw_text": "그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+      "fillers": [
+        "그러니까"
+      ],
+      "hesitations_ms": [],
+      "disfluencies": [
+        "filler",
+        "cutoff"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "speech",
+      "start_ms": 0,
+      "end_ms": 4800,
+      "duration_ms": 4800,
+      "text": "지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하네요.",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [],
+      "disfluencies": []
+    },
+    {
+      "type": "silence",
+      "start_ms": 128,
+      "end_ms": 352,
+      "duration_ms": 224,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 4480,
+      "end_ms": 5024,
+      "duration_ms": 544,
+      "text": "",
+      "label": "hesitation",
+      "speaker": null
+    },
+    {
+      "type": "speech",
+      "start_ms": 4800,
+      "end_ms": 7000,
+      "duration_ms": 2200,
+      "text": "제작진의 속마음.",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [],
+      "disfluencies": []
+    },
+    {
+      "type": "silence",
+      "start_ms": 5280,
+      "end_ms": 5632,
+      "duration_ms": 352,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 6720,
+      "end_ms": 7328,
+      "duration_ms": 608,
+      "text": "",
+      "label": "hesitation",
+      "speaker": null
+    },
+    {
+      "type": "speech",
+      "start_ms": 7000,
+      "end_ms": 9300,
+      "duration_ms": 2300,
+      "text": "이게 이야기가 왜 이렇게 길어?",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [],
+      "disfluencies": []
+    },
+    {
+      "type": "silence",
+      "start_ms": 7712,
+      "end_ms": 7840,
+      "duration_ms": 128,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 9088,
+      "end_ms": 9344,
+      "duration_ms": 256,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "speech",
+      "start_ms": 9300,
+      "end_ms": 11300,
+      "duration_ms": 2000,
+      "text": "지루해. 다음 이야기로.",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [],
+      "disfluencies": []
+    },
+    {
+      "type": "speech",
+      "start_ms": 11300,
+      "end_ms": 14300,
+      "duration_ms": 3000,
+      "text": "이런 것들이 막 계속 나오는 거죠.",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [],
+      "disfluencies": []
+    },
+    {
+      "type": "silence",
+      "start_ms": 12160,
+      "end_ms": 12256,
+      "duration_ms": 96,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 12608,
+      "end_ms": 13248,
+      "duration_ms": 640,
+      "text": "",
+      "label": "hesitation",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 13856,
+      "end_ms": 14624,
+      "duration_ms": 768,
+      "text": "",
+      "label": "hesitation",
+      "speaker": null
+    },
+    {
+      "type": "speech",
+      "start_ms": 14300,
+      "end_ms": 18299,
+      "duration_ms": 3999,
+      "text": "야, 이거 이제 나중에는 진짜 속마음도...",
+      "label": "speech",
+      "speaker": "SPEAKER_B",
+      "fillers_found": [],
+      "disfluencies": [
+        "cutoff"
+      ]
+    },
+    {
+      "type": "silence",
+      "start_ms": 18144,
+      "end_ms": 18432,
+      "duration_ms": 288,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "speech",
+      "start_ms": 18299,
+      "end_ms": 22799,
+      "duration_ms": 4500,
+      "text": "그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+      "label": "speech",
+      "speaker": "SPEAKER_A",
+      "fillers_found": [
+        "그러니까"
+      ],
+      "disfluencies": [
+        "filler",
+        "cutoff"
+      ]
+    },
+    {
+      "type": "silence",
+      "start_ms": 18816,
+      "end_ms": 18880,
+      "duration_ms": 64,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    },
+    {
+      "type": "silence",
+      "start_ms": 22624,
+      "end_ms": 22848,
+      "duration_ms": 224,
+      "text": "",
+      "label": "short_pause",
+      "speaker": null
+    }
+  ],
+  "diarization": {
+    "status": "ok",
+    "method": "openai_diarize",
+    "fallback_used": false,
+    "speaker_count": 2,
+    "speakers": [
+      "SPEAKER_A",
+      "SPEAKER_B"
+    ],
+    "reason": "OpenAI 화자 분리 성공 (2명 감지: SPEAKER_A, SPEAKER_B)",
+    "segments": [
+      {
+        "start_ms": 0,
+        "end_ms": 13800,
+        "speaker": "SPEAKER_A",
+        "confidence": 0.95
+      },
+      {
+        "start_ms": 14300,
+        "end_ms": 17450,
+        "speaker": "SPEAKER_B",
+        "confidence": 0.95
+      },
+      {
+        "start_ms": 17900,
+        "end_ms": 22200,
+        "speaker": "SPEAKER_A",
+        "confidence": 0.95
+      }
+    ],
+    "diarized_stt_segments": [
+      {
+        "start_ms": 0,
+        "end_ms": 13800,
+        "text": "지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하는 속으로 생각하네요. 제작진의 속마음. 이게 이제 이야기가 왜 이렇게 길어? 지루해. 다음 이야기로. 이런 것들이 막 계속 나오는 거죠.",
+        "speaker": "SPEAKER_A"
+      },
+      {
+        "start_ms": 14300,
+        "end_ms": 17450,
+        "text": "야 이거 이제 나중에는 진짜 속마음도",
+        "speaker": "SPEAKER_B"
+      },
+      {
+        "start_ms": 17900,
+        "end_ms": 22200,
+        "text": "그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만",
+        "speaker": "SPEAKER_A"
+      }
+    ]
+  },
+  "translation": {
+    "mode": "ai",
+    "model": "gpt-4o",
+    "fallback_reason": null,
+    "overall_summary": {
+      "habit_summary": "대화에서 SPEAKER_A는 머뭇거림이 자주 나타나며, SPEAKER_B는 문장을 중간에 끊는 경향이 있습니다.",
+      "learning_feedback": [
+        "SPEAKER_A는 머뭇거림을 줄이기 위해 문장을 미리 생각해보는 연습이 필요합니다.",
+        "SPEAKER_B는 문장을 끝까지 완성하는 연습이 필요합니다."
+      ],
+      "key_takeaway": "머뭇거림과 문장 중간 끊김을 줄이는 것이 대화의 흐름을 매끄럽게 하는 데 중요합니다."
+    },
+    "translations": [
+      {
+        "utterance_id": "utt_01",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "지금 이 순간에 저한테 말씀은 안 하시지만 속으로 생각하네요. [머뭇거림 544ms]",
+        "habit_context": "머뭇거림이 있는 문장입니다.",
+        "native_expression": "Right now, you're not saying it to me, but you're thinking it. Um...",
+        "clean_native_expression": "Right now, you're not saying it to me, but you're thinking it.",
+        "korean_meaning": "지금 당신은 말은 안 하지만 속으로 생각하고 있어요.",
+        "learning_tip": "머뭇거림을 줄이기 위해 문장을 미리 생각해보세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_02",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "제작진의 속마음. [머뭇거림 608ms]",
+        "habit_context": "머뭇거림이 있는 문장입니다.",
+        "native_expression": "The producers' true thoughts. Um...",
+        "clean_native_expression": "The producers' true thoughts.",
+        "korean_meaning": "제작진의 진짜 속마음.",
+        "learning_tip": "머뭇거림을 줄이기 위해 문장을 미리 생각해보세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_03",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "이게 이야기가 왜 이렇게 길어?",
+        "habit_context": "질문 형식의 문장입니다.",
+        "native_expression": "Why is this story so long?",
+        "clean_native_expression": "Why is this story so long?",
+        "korean_meaning": "이 이야기가 왜 이렇게 길죠?",
+        "learning_tip": "질문을 할 때는 핵심을 간결하게 표현하세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_04",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "지루해. 다음 이야기로.",
+        "habit_context": "간결한 문장입니다.",
+        "native_expression": "This is boring. Let's move on to the next story.",
+        "clean_native_expression": "This is boring. Let's move on to the next story.",
+        "korean_meaning": "지루해요. 다음 이야기로 넘어가죠.",
+        "learning_tip": "간결한 표현으로 의도를 명확히 전달하세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_05",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "이런 것들이 막 계속 나오는 거죠. [머뭇거림 640ms] [머뭇거림 768ms]",
+        "habit_context": "머뭇거림이 있는 문장입니다.",
+        "native_expression": "These things just keep coming up. Um... Um...",
+        "clean_native_expression": "These things just keep coming up.",
+        "korean_meaning": "이런 것들이 계속 나와요.",
+        "learning_tip": "머뭇거림을 줄이기 위해 문장을 미리 생각해보세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_06",
+        "speaker": "SPEAKER_B",
+        "source_preserved": "야, 이거 이제 나중에는 진짜 속마음도...",
+        "habit_context": "문장이 중간에 끊겼습니다.",
+        "native_expression": "Hey, later on, even the true thoughts...",
+        "clean_native_expression": "Hey, later on, even the true thoughts...",
+        "korean_meaning": "야, 나중에는 진짜 속마음도...",
+        "learning_tip": "문장을 끝까지 완성하는 연습을 해보세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      },
+      {
+        "utterance_id": "utt_07",
+        "speaker": "SPEAKER_A",
+        "source_preserved": "그러니까 이제 법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+        "habit_context": "'그러니까'라는 추임새와 문장 중간 끊김이 있습니다.",
+        "native_expression": "I mean, legally, it won't happen because of ethical issues, but...",
+        "clean_native_expression": "Legally, it won't happen because of ethical issues, but...",
+        "korean_meaning": "법적으로는 윤리적인 문제 때문에 이루어지지는 않겠지만...",
+        "learning_tip": "추임새를 줄이고 문장을 끝까지 완성하는 연습을 해보세요.",
+        "validation": {
+          "passed": true,
+          "warnings": []
+        }
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "checked_count": 7,
+      "passed_count": 7,
+      "flagged_count": 0,
+      "dropped_count": 0,
+      "retry_used": false,
+      "hard_issues": [],
+      "warnings": []
+    }
+  },
+  "source_audio": "C:\\Users\\alswl\\OneDrive\\바탕 화면\\언어학습어플\\beta_pipeline\\input\\sample.wav",
+  "mode": "real",
+  "meta": {
+    "pipeline_version": "beta-0.1",
+    "whisper_model": "base",
+    "max_seconds": null,
+    "duration_ms": 23000,
+    "generated_at": "2026-12-06T00:03:05"
+  }
+}

@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from "react-nati
 import { Text, View } from "@/components/Themed";
 import { findSentence } from "@/lib/mockData";
 import { getLearningSentence, setLearningSentenceSaved } from "@/lib/recordings";
+import { speakerLabel } from "@/lib/speakerLabel";
 import type { LearningSentence } from "@/lib/types";
 
 function routeParam(value: string | string[] | undefined) {
@@ -98,8 +99,8 @@ export default function SentenceDetailScreen() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Stack.Screen options={{ title: "Sentence" }} />
-      {sentence.speaker ? (
-        <Block label="화자" value={sentence.speaker === "B" ? "Speaker B · 현지인" : "Speaker A · 나"} />
+      {sentence.speaker || sentence.speakerRole ? (
+        <Block label="화자" value={speakerLabel(sentence)} />
       ) : null}
       <Block label="들은 말" value={sentence.originalText} />
       <Block label="현지인은 이렇게 말해요" value={sentence.localExpression ?? ""} />

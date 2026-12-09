@@ -1,4 +1,4 @@
-import type { ExampleSentence, RecordingSource, RecordingStatus } from "../shared";
+import type { ExampleSentence, RecordingSource, RecordingStatus, UtteranceRole } from "../shared";
 
 export interface RecordingRow {
   id: string;
@@ -9,6 +9,8 @@ export interface RecordingRow {
   status: RecordingStatus;
   transcript: string | null;
   speaker_transcript: string | null;
+  duration_ms: number | null;
+  reanalysis_count: number;
   error_message: string | null;
   created_at: string;
 }
@@ -17,7 +19,8 @@ export interface SentenceRow {
   id: string;
   recording_id: string;
   user_id: string;
-  speaker: "A" | "B" | null;
+  speaker: string | null;
+  speaker_role: UtteranceRole | null;
   original_text: string;
   local_expression: string | null;
   korean_meaning: string | null;

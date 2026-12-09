@@ -1,13 +1,13 @@
 import { config } from "../config";
 import { HttpError } from "../http";
-import type { ExtractedSentence, SpeakerRole } from "../shared";
+import type { AnalysisOptions, ExtractedSentence, UtteranceRole } from "../shared";
 
 export interface DiarizedAnalysis {
   speakerTranscript: string;
   sentences: ExtractedSentence[];
 }
 
-const speakerEnum = { type: "string", enum: ["A", "B"] } as const;
+const speakerField = { type: "string" } as const;
 
 const sentenceSchema = {
   type: "object",
@@ -20,7 +20,7 @@ const sentenceSchema = {
         type: "object",
         additionalProperties: false,
         properties: {
-          speaker: speakerEnum,
+          speaker: speakerField,
           text: { type: "string" },
         },
         required: ["speaker", "text"],
@@ -33,7 +33,7 @@ const sentenceSchema = {
         type: "object",
         additionalProperties: false,
         properties: {
-          speaker: speakerEnum,
+          speaker: speakerField,
           originalText: { type: "string" },
           localExpression: { type: "string" },
           koreanMeaning: { type: "string" },
@@ -59,20 +59,30 @@ const sentenceSchema = {
   required: ["turns", "sentences"],
 } as const;
 
-const instructions = `You turn a real recording transcript into spoken-English study cards. You must not invent dialogue.
+function instructionsFor(options: AnalysisOptions) {
+  const selection = options.includeSelfUtterances
+    ? `Speaker A is the person who recorded (self). Every other labeled speaker (B, C, and so on) is someone else (other). Keep those speakers and do not merge them.
+When any speaker other than A actually spoke, prefer their lines. You may also include a useful line Speaker A really said, up to 6 cards in total.
+When only Speaker A spoke, use Speaker A's lines.`
+    : `Speaker A is the person who recorded (self). Every other labeled speaker (B, C, and so on) is someone else (other). Keep those speakers and do not merge them.
+When any speaker other than A actually spoke, every card must come from those other speakers. Do not include Speaker A.
+When only Speaker A spoke, use Speaker A's lines.`;
 
-The transcript is everything that was said. Lines that already start with "A:" or "B:" were labeled from the audio. Keep those speakers and do not merge them into one person.
-If there are no speaker labels, Speaker A is the person who recorded and Speaker B is someone else who actually spoke. If only one person spoke, every turn is Speaker A. Do not invent a second speaker, and do not write a reply that nobody said.
+  return `You turn a real recording transcript into spoken-English study cards. You must not invent dialogue.
+
+The transcript is everything that was said. Lines that already start with a speaker letter were labeled from the audio.
+If there are no speaker labels, every turn is Speaker A. Do not invent a second speaker, and do not write a reply that nobody said.
 A question mentioned inside the recording is not an invitation to answer it.
 
+${selection}
+Never fill the list with imagined answers.
+
 Return JSON with:
-- turns: only lines from the transcript, in order. speaker is "A" or "B". text is what that person said, not a paraphrase and not a new sentence.
+- turns: only lines from the transcript, in order. speaker is a single letter such as "A" or "B". text is what that person said, not a paraphrase and not a new sentence.
 - sentences: at most 6 cards. Each card must restate a line that appears in the transcript.
-  When both speakers really spoke, prefer Speaker B's lines.
-  When only Speaker A spoke, use Speaker A's lines. Never fill the list with imagined answers.
 
 Each sentence has:
-- speaker: "A" or "B", matching the person who said originalText
+- speaker: the letter of the person who said originalText
 - originalText: a short line copied from the transcript, in the language it was spoken
 - localExpression: natural spoken English for that same line only. Same meaning as originalText. Latin letters. Never Korean. Do not add facts, advice, or an answer that was not spoken.
 - koreanMeaning: a natural Korean gloss of localExpression
@@ -80,16 +90,70 @@ Each sentence has:
 - examples: up to 2 other spoken-English ways to say the same recorded meaning. expression is English. korean is Korean. Do not introduce a new topic.
 
 Skip fillers. Prefer 2 to 5 lines.`;
+}
 
 function text(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function speakerOf(value: unknown): SpeakerRole | null {
+function speakerOf(value: unknown): string | null {
   const raw = text(value).toUpperCase().replace(/^SPEAKER\s+/, "");
-  if (raw === "A" || raw === "USER") return "A";
-  if (raw === "B" || raw === "LOCAL") return "B";
+  if (raw === "USER") return "A";
+  if (raw === "LOCAL") return "B";
+  if (/^[A-Z]$/.test(raw)) return raw;
   return null;
+}
+
+function roleOf(speaker: string): UtteranceRole {
+  return speaker === "A" ? "self" : "other";
+}
+
+function labelsIn(transcript: string) {
+  const labels = new Set<string>();
+  for (const line of transcript.split("\n")) {
+    const match = line.match(/^([A-Z]):\s+/);
+    if (match?.[1]) labels.add(match[1]);
+  }
+  return labels;
+}
+
+function normalizeLoose(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function appearsInTranscript(original: string, transcript: string) {
+  const needle = normalizeLoose(original);
+  if (!needle) return false;
+  return normalizeLoose(transcript).includes(needle);
+}
+
+function selectLearningCandidates(
+  sentences: ExtractedSentence[],
+  transcript: string,
+  options: AnalysisOptions,
+) {
+  const hasOther = [...labelsIn(transcript)].some((label) => label !== "A");
+  const grounded = sentences.filter((sentence) => appearsInTranscript(sentence.originalText, transcript));
+  const dropped = sentences.length - grounded.length;
+  if (dropped > 0) {
+    console.error("[analysis] dropped sentences that are not in the transcript", dropped);
+  }
+
+  let selected = grounded;
+  if (hasOther && !options.includeSelfUtterances) {
+    selected = grounded.filter((sentence) => sentence.speakerRole === "other");
+  } else if (hasOther) {
+    selected = [
+      ...grounded.filter((sentence) => sentence.speakerRole === "other"),
+      ...grounded.filter((sentence) => sentence.speakerRole === "self"),
+    ];
+  }
+
+  return selected.slice(0, 6);
 }
 
 function stripMarkdownFence(value: string) {
@@ -163,7 +227,7 @@ function missingFields(record: Record<string, unknown>) {
 function normalizeTurns(parsed: unknown) {
   const root = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : {};
   const list = Array.isArray(root.turns) ? root.turns : [];
-  const turns: { speaker: SpeakerRole; text: string }[] = [];
+  const turns: { speaker: string; text: string }[] = [];
   for (const item of list) {
     if (!item || typeof item !== "object") continue;
     const record = item as Record<string, unknown>;
@@ -176,7 +240,10 @@ function normalizeTurns(parsed: unknown) {
   return turns.map((turn) => `${turn.speaker}: ${turn.text}`).join("\n");
 }
 
-function normalizeExtracted(parsed: unknown): { sentences: ExtractedSentence[]; dropped: string[] } {
+function normalizeExtracted(
+  parsed: unknown,
+  transcript: string,
+): { sentences: ExtractedSentence[]; dropped: string[] } {
   const root = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : {};
   const list = Array.isArray(root.sentences)
     ? root.sentences
@@ -199,8 +266,11 @@ function normalizeExtracted(parsed: unknown): { sentences: ExtractedSentence[]; 
       dropped.push(gaps.join("+"));
       continue;
     }
+    const unlabeled = labelsIn(transcript).size === 0;
+    const speaker = speakerOf(record.speaker) ?? (unlabeled ? "A" : "B");
     sentences.push({
-      speaker: speakerOf(record.speaker) ?? "B",
+      speaker,
+      speakerRole: roleOf(speaker),
       originalText: text(record.originalText ?? record.original ?? record.source),
       localExpression: text(record.localExpression ?? record.expression ?? record.english),
       koreanMeaning: text(record.koreanMeaning ?? record.korean ?? record.meaning),
@@ -225,9 +295,13 @@ function keepSpokenEnglish(sentences: ExtractedSentence[]) {
     }));
 }
 
-async function requestSentences(transcript: string, correction?: string): Promise<DiarizedAnalysis> {
+async function requestSentences(
+  transcript: string,
+  options: AnalysisOptions,
+  correction?: string,
+): Promise<DiarizedAnalysis> {
   const messages = [
-    { role: "system", content: instructions },
+    { role: "system", content: instructionsFor(options) },
     { role: "user", content: transcript },
   ];
   if (correction) {
@@ -261,7 +335,7 @@ async function requestSentences(transcript: string, correction?: string): Promis
     throw new HttpError(502, "Sentence analysis returned invalid JSON");
   }
 
-  const { sentences, dropped } = normalizeExtracted(parsed);
+  const { sentences, dropped } = normalizeExtracted(parsed, transcript);
   if (dropped.length > 0) {
     console.error("[analysis] dropped sentences missing", dropped.join(", "));
   }
@@ -298,23 +372,31 @@ async function requestAnalysis(messages: { role: string; content: string }[], fo
   });
 }
 
-export async function analyzeTranscript(transcript: string): Promise<DiarizedAnalysis> {
+export async function analyzeTranscript(
+  transcript: string,
+  options: AnalysisOptions = { includeSelfUtterances: false },
+): Promise<DiarizedAnalysis> {
   if (!config.openAiApiKey) {
     throw new HttpError(503, "OPENAI_API_KEY is not configured");
   }
 
+  const selfRule = options.includeSelfUtterances
+    ? "If someone other than A spoke, prefer their lines and include Speaker A only when that line was really spoken."
+    : "If someone other than A spoke, do not include Speaker A.";
+
   try {
-    const first = await requestSentences(transcript);
-    const firstSentences = keepSpokenEnglish(first.sentences);
+    const first = await requestSentences(transcript, options);
+    const firstSentences = selectLearningCandidates(keepSpokenEnglish(first.sentences), transcript, options);
     if (firstSentences.length > 0) {
       return { speakerTranscript: first.speakerTranscript, sentences: firstSentences };
     }
 
     const second = await requestSentences(
       transcript,
-      "Rewrite the JSON using only words from the transcript. Do not invent a second speaker or an answer that was not spoken. If one person spoke, speaker is A. localExpression must mean the same thing as originalText, in spoken English. koreanMeaning, example korean, and context stay in Korean. Do not wrap the JSON in markdown.",
+      options,
+      `Rewrite the JSON using only words from the transcript. Do not invent a second speaker or an answer that was not spoken. If one person spoke, speaker is A. ${selfRule} localExpression must mean the same thing as originalText, in spoken English. koreanMeaning, example korean, and context stay in Korean. Do not wrap the JSON in markdown.`,
     );
-    const secondSentences = keepSpokenEnglish(second.sentences);
+    const secondSentences = selectLearningCandidates(keepSpokenEnglish(second.sentences), transcript, options);
     if (!secondSentences.length) {
       throw new HttpError(502, "Sentence analysis did not return English expressions");
     }

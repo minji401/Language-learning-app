@@ -5,7 +5,7 @@ import { toSentence } from "./mappers";
 import type { SentenceRow } from "./rows";
 
 const sentenceColumns =
-  "id, recording_id, user_id, speaker, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at";
+  "id, recording_id, user_id, speaker, speaker_role, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at";
 
 export async function listSavedSentences(userId: string) {
   const { data, error } = await getSupabaseAdmin()

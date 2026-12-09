@@ -7,7 +7,7 @@ import type { ReviewCardRow } from "./rows";
 const reviewSelect = `
   id, sentence_id, user_id, ease_factor, interval_days, repetitions, next_review_at, last_reviewed_at,
   sentences!inner (
-    id, recording_id, user_id, speaker, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at
+    id, recording_id, user_id, speaker, speaker_role, original_text, local_expression, korean_meaning, context, examples, position, saved, created_at
   )
 `;
 

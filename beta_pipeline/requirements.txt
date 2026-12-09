@@ -1,0 +1,14 @@
+# 말버릇(추임새·침묵) 보존 & 원어민 영어 표현 변환 베타 파이프라인
+# Python 3.10 이상 권장
+
+openai-whisper
+librosa
+soundfile
+numpy
+torch
+scikit-learn
+requests
+python-dotenv
+fastapi
+python-multipart
+uvicorn

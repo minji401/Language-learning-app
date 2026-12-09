@@ -9,7 +9,9 @@ export type RecordingStatus =
 
 export type ReviewGrade = "again" | "hard" | "good" | "easy";
 
-export type SpeakerRole = "A" | "B";
+export type UtteranceRole = "self" | "other";
+
+export const MIN_RECORDING_DURATION_MS = 1000;
 
 export interface ExampleSentence {
   expression: string;
@@ -25,6 +27,8 @@ export interface Recording {
   status: RecordingStatus;
   transcript: string | null;
   speakerTranscript: string | null;
+  durationMs: number | null;
+  reanalysisCount: number;
   errorMessage: string | null;
   createdAt: string;
 }
@@ -33,7 +37,8 @@ export interface LearningSentence {
   id: string;
   recordingId: string;
   userId: string;
-  speaker: SpeakerRole | null;
+  speaker: string | null;
+  speakerRole: UtteranceRole | null;
   originalText: string;
   localExpression: string | null;
   koreanMeaning: string | null;
@@ -65,6 +70,11 @@ export interface CreateRecordingInput {
   title?: string;
   source: RecordingSource;
   audioPath: string;
+  durationMs?: number;
+}
+
+export interface AnalysisOptions {
+  includeSelfUtterances: boolean;
 }
 
 export interface UpdateSentenceInput {
@@ -76,7 +86,8 @@ export interface GradeReviewInput {
 }
 
 export interface ExtractedSentence {
-  speaker: SpeakerRole;
+  speaker: string;
+  speakerRole: UtteranceRole;
   originalText: string;
   localExpression: string;
   koreanMeaning: string;

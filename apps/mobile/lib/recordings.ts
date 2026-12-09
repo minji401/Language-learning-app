@@ -137,6 +137,7 @@ export async function submitAudio(input: {
   source: RecordingSource;
   extension: string;
   contentType: string;
+  durationMs?: number;
   onPhase?: (phase: "uploading" | "analyzing") => void;
 }): Promise<string> {
   const session = await requireSession();
@@ -157,6 +158,7 @@ export async function submitAudio(input: {
       source: input.source,
       audioPath,
       title: input.source === "record" ? "Recorded conversation" : "Uploaded audio",
+      ...(input.durationMs != null ? { durationMs: input.durationMs } : {}),
     }),
   });
 
